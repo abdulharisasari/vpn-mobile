@@ -1,0 +1,27 @@
+name: haris_vpn
+description: "FreeVPN untuk Android: OpenVPN client dengan profil .ovpn per pengguna."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.5
+
+# Versi dikunci persis agar build bisa diulang dan tidak ikut versi baru tanpa sengaja.
+dependencies:
+  flutter:
+    sdk: flutter
+  # Engine OpenVPN 2.7 (GPLv2, dari ics-openvpn). Kode aplikasi yang didistribusikan ikut GPL.
+  openvpn_flutter: 2.0.2
+  file_picker: 13.4.0
+  # Menyimpan profil & passphrase terenkripsi (Android Keystore).
+  flutter_secure_storage: 11.2.0
+  # Dekripsi private key terenkripsi (PBES2/PBKDF2, AES, 3DES).
+  pointycastle: 4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
